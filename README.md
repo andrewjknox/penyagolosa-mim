@@ -1,7 +1,7 @@
-# penyagolosa-mim-2027
+# penyagolosa-mim
 Training hub for the 2027 edition of the FUGA Penyagolosa Marató i Mitja trail race
 
-Live at https://andrewjknox.github.io/penyagolosa-mim-2027/
+Live at https://andrewjknox.github.io/penyagolosa-mim/
 
 ## Layout
 
