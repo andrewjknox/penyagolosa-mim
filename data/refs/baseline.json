@@ -1,0 +1,40 @@
+{
+  "source": "Strava list_activities 2026-11-23..2026-12-19, on-foot only (Run, TrailRun, VirtualRun, Hike)",
+  "fetched_at": "2026-12-19T21:26:25Z",
+  "note": "Four weeks between GTCB recovery and MiM W1. W51 is to Sat 19 Dec.",
+  "weeks": [
+    {
+      "iso_week": "2026-W48",
+      "vert_m": 196,
+      "time_s": 8114,
+      "distance_m": 23807,
+      "sessions": 5
+    },
+    {
+      "iso_week": "2026-W49",
+      "vert_m": 125,
+      "time_s": 12022,
+      "distance_m": 36049,
+      "sessions": 7
+    },
+    {
+      "iso_week": "2026-W50",
+      "vert_m": 85,
+      "time_s": 9161,
+      "distance_m": 26052,
+      "sessions": 3
+    },
+    {
+      "iso_week": "2026-W51",
+      "vert_m": 107,
+      "time_s": 8257,
+      "distance_m": 23945,
+      "sessions": 4
+    }
+  ],
+  "avg": {
+    "vert_m": 128,
+    "time_s": 9389,
+    "distance_m": 27463
+  }
+}

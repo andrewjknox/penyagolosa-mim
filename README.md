@@ -1,9 +1,14 @@
 # penyagolosa-mim-2027
 Training hub for the 2027 edition of the FUGA Penyagolosa Marató i Mitja trail race
 
+Live at https://andrewjknox.github.io/penyagolosa-mim-2027/
+
 ## Layout
 
-- `data/plan.json`: the 18-week plan (W1 = Mon 2026-12-21, race Sat 2027-04-24) and the 2027 control/cut-off table. Edit this file, not the page.
-- `data/refs/course-profile.json`: elevation profile resampled every 100 m from the official GPX track (`node scripts/profile-from-gpx.mjs <gpx> 100 > data/refs/course-profile.json`).
-- `node scripts/build.mjs`: regenerates `site/data.js` from the two files above, so the page also works opened straight from disk.
-- `site/`: five pages sharing `nav.js` (menu) and `styles.css`: `index.html` (plan), `strength.html`, `venues.html`, `course.html`, `rules.html`. `plan.js` renders the plan table; `course.js` renders the course page (interactive profile, pace planner, rutómetro). The planner fade lives in `data/plan.json` under `race.pace_model`.
+- `site/`: the pages. `index.html` is the Strava dashboard; then the plan, strength, locations, course and race rules. The menu is in `nav.js`.
+- `data/plan.json`: the 18-week plan (W1 = Mon 2026-12-21), controls, cut-offs and pace-model fade. Edit this, not the pages.
+- `data/summary/`: weekly Strava summaries (published). `data/raw/` holds the raw pulls, local-only and gitignored.
+- `data/refs/`: course profile (from the official GPX) and the pre-plan baseline.
+- `scripts/`: `refresh.mjs` (Gate A → summary → Gate B → build), `build.mjs` (writes `site/data.js`), `summary.mjs`, `reconcile.mjs`, `gates/`, `profile-from-gpx.mjs`.
+
+See `CLAUDE.md` for the refresh procedure.

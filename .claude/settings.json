@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "SubagentStop": [
+      { "matcher": "data-agent", "hooks": [ { "type": "command", "command": "bash .claude/hooks/gate-a-raw.sh" } ] }
+    ]
+  }
+}

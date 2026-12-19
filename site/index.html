@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MiM 2027 · The Plan</title>
+  <title>MiM 2027 · Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400&family=Antonio:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -13,116 +13,79 @@
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header"></header>
 
-  <div class="hero">
-    <p class="eyebrow">( Marató i Mitja · personal training plan )</p>
-    <h1>The road to<br><span class="outline">Penyagolosa</span></h1>
-    <p class="lede">An 18-week build from Manchester to the GR-33: from sea level at Castelló up to Sant Joan de Penyagolosa.</p>
-    <p class="countdown" id="countdown" hidden></p>
+  <div class="hero hero--page hero--dash">
+    <p class="eyebrow" id="dash-eyebrow">( Dashboard )</p>
+    <h1 id="dash-title">The build</h1>
+    <dl class="countdown-row" id="countdown" aria-label="Countdown to race day"></dl>
   </div>
 
   <main id="content">
-    <dl class="stats" aria-label="Race facts">
-      <div><dt>Distance</dt><dd>60 km</dd></div>
-      <div><dt>Climb</dt><dd>+3,300 m</dd></div>
-      <div><dt>Descent</dt><dd>−2,000 m</dd></div>
-      <div><dt>Time limit</dt><dd>15 h</dd></div>
-      <div><dt>Start</dt><dd>24 Apr · 06:00</dd></div>
-    </dl>
-
-    <section class="block" aria-labelledby="plan-title">
-      <p class="eyebrow">( 01 · The plan )</p>
-      <h2 id="plan-title">18 weeks, week by week</h2>
-      <div class="legend" aria-hidden="true">
-        <span class="chip chip--base">Base W1–6</span>
-        <span class="chip chip--build">Build W7–12</span>
-        <span class="chip chip--peak">Peak W13–15</span>
-        <span class="chip chip--taper">Taper W16–17</span>
-        <span class="chip chip--race">Race W18</span>
+    <section class="block" aria-labelledby="week-title">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow" id="week-eyebrow">( 01 · This week )</p>
+          <h2 id="week-title">This week</h2>
+        </div>
+        <div class="toggle" role="group" aria-label="Metric">
+          <button type="button" class="pill" data-metric="vert" aria-pressed="true">Vert</button>
+          <button type="button" class="pill" data-metric="time" aria-pressed="false">Time on feet</button>
+        </div>
       </div>
-      <div class="table-scroll">
-        <table class="plan">
-          <thead>
-            <tr>
-              <th scope="col" class="num">Wk</th>
-              <th scope="col">W/c</th>
-              <th scope="col">Phase</th>
-              <th scope="col" class="num">Vert</th>
-              <th scope="col" class="num">ToF</th>
-              <th scope="col">Focus</th>
-              <th scope="col">Str.</th>
-              <th scope="col">Long-day venue</th>
-            </tr>
-          </thead>
-          <tbody id="plan-body"></tbody>
-        </table>
+      <div class="week-grid">
+        <div class="week-main">
+          <p class="big"><span id="big-actual">0</span><span class="big-unit" id="big-unit">m</span></p>
+          <p class="big-vs" id="big-vs"></p>
+          <div class="progress" id="progress" role="img"><span class="progress-fill"></span><span class="progress-mark"></span></div>
+          <p class="week-focus" id="week-focus"></p>
+        </div>
+        <dl class="week-stats" id="week-stats"></dl>
       </div>
-      <p class="note">Vert in metres of climb. ToF = time on feet (run and hike, not bike or row). Str. = the <a href="strength.html">strength sessions</a>: <strong>A</strong> ankle &amp; feet (10', most days), <strong>B</strong> legs (25', once a week), <strong>C</strong> keep-it-ticking (15'). Your rehab programme comes first. Venue details are on <a href="venues.html">Locations</a>.</p>
+      <p class="callout" id="callout" hidden></p>
     </section>
 
-    <section class="block" aria-labelledby="phase-title">
-      <p class="eyebrow">( 02 · Phase notes )</p>
-      <h2 id="phase-title">What each block is for</h2>
-      <ol class="rows">
-        <li>
-          <span class="idx">01</span>
-          <div>
-            <h3>Base · W1–6 <small>(21 Dec – 31 Jan)</small></h3>
-            <p><strong>Get from flat-fit to hill-fit.</strong> You come in with a 102K in the legs and a good flat-running habit, but very little climbing since November. Rebuild the vert gradually and test the ankle on uneven ground before going long. The ankle routine (A) starts in week 1, and the weekly leg session (B) from week 2.</p>
-          </div>
-        </li>
-        <li>
-          <span class="idx">02</span>
-          <div>
-            <h3>Build · W7–12 <small>(1 Feb – 14 Mar)</small></h3>
-            <p><strong>Make the climbing runnable.</strong> The MiM is far more runnable than GTCB, with long gentle gradients where running pays off, so add uphill reps at race effort and longer runs, then stack back-to-back weekends from W10. Practise eating early (by 30 minutes) on every long day. Plan for winter conditions on Kinder.</p>
-          </div>
-        </li>
-        <li>
-          <span class="idx">03</span>
-          <div>
-            <h3>Peak · W13–15 <small>(15 Mar – 4 Apr)</small></h3>
-            <p><strong>Get specific.</strong> The 35 km long run in W13, then Easter (Good Friday 26 Mar to Easter Monday 29 Mar) on the course itself, split at Les Useres across two days. W15 is the dress rehearsal: an alarm early enough to start at 06:00 by head torch, with every piece of compulsory kit. The leg session drops to C so it doesn't take anything from the mountain days.</p>
-          </div>
-        </li>
-        <li>
-          <span class="idx">04</span>
-          <div>
-            <h3>Taper · W16–17 + Race · W18</h3>
-            <p><strong>Arrive fresh.</strong> Cut volume but keep a little speed. Last C session about 10 days out; the ankle routine can carry on lightly. Collect your bib on <strong>Friday 23 April</strong> (11:00–21:00, ExpoTrail, with your passport), because bibs aren't handed out on race day. Hand in your finish bag at the same time. See <a href="rules.html">Race Rules</a>.</p>
-          </div>
-        </li>
-      </ol>
+    <section class="block" aria-labelledby="build-title">
+      <p class="eyebrow">( 02 · The build )</p>
+      <h2 id="build-title">18 weeks</h2>
+      <ul class="key" aria-hidden="true">
+        <li><span class="mk mk--target"></span>Plan target</li>
+        <li><span class="mk mk--actual"></span>Actual (colour = how close)</li>
+        <li><span class="mk mk--base"></span><span id="legend-base">Coming in</span></li>
+      </ul>
+      <div class="chart" id="build-chart"></div>
+      <p class="note" id="build-note"></p>
+      <details class="data-details">
+        <summary>Data table</summary>
+        <div class="table-scroll">
+          <table class="controls" id="build-table">
+            <thead><tr><th scope="col" class="num">Wk</th><th scope="col">W/c</th><th scope="col">Phase</th><th scope="col" class="num" id="th-target">Target</th><th scope="col" class="num" id="th-actual">Actual</th><th scope="col" class="num">%</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
-    <section class="block" aria-labelledby="ms-title">
-      <p class="eyebrow">( 03 · Milestones )</p>
-      <h2 id="ms-title">Key dates</h2>
-      <ol class="rows rows--dates">
-        <li class="urgent"><span class="idx">23 Dec</span><div><p><strong>Confirm and pay your entry (€105) by Wed 23 Dec 2026.</strong> Lottery places not confirmed by then go to the reserve list.</p></div></li>
-        <li><span class="idx">W1</span><div><p><strong>w/c 21 Dec.</strong> Ankle check: pain-free single-leg balance and hops, and a rough-ground walk, before any long days. If not, raise it with the physio first.</p></div></li>
-        <li><span class="idx">W6</span><div><p><strong>w/c 25 Jan.</strong> First 4-hour day.</p></div></li>
-        <li><span class="idx">15 Feb</span><div><p>Last day for an 80% refund (less a 10% fee). 50% until 1 Mar, nothing after.</p></div></li>
-        <li><span class="idx">W10</span><div><p><strong>w/c 22 Feb.</strong> First back-to-back weekend.</p></div></li>
-        <li><span class="idx">W13</span><div><p><strong>w/c 15 Mar.</strong> 35 km long run with race fuelling.</p></div></li>
-        <li><span class="idx">W14</span><div><p><strong>Easter, 26–29 Mar.</strong> Course recon on the GR-33.</p></div></li>
-        <li><span class="idx">W15</span><div><p><strong>w/c 29 Mar.</strong> Dress rehearsal: 06:00 start, full kit.</p></div></li>
-        <li><span class="idx">Fri 23 Apr</span><div><p>Bib and finish bag at the ExpoTrail, 11:00–21:00. Bring your passport.</p></div></li>
-        <li class="race"><span class="idx">Sat 24 Apr</span><div><p><strong>06:00, race day.</strong> UJI athletics track, Castelló. Start area closes at 05:45.</p></div></li>
-      </ol>
-    </section>
-
-    <aside class="warning" aria-labelledby="warn-title">
-      <h2 id="warn-title">The ankle line runs through everything</h2>
-      <p>You rolled it before 10 km at GTCB and finished another 90 km on it. It's been fine on the flat since, but it hasn't been tested on technical ground. Watch it after every hill day and over the next 24–48h, and keep an eye on the right distal quad on descents too. These numbers are targets to aim at, not commitments. <strong>Getting to Sant Joan in April matters more than a big week in February.</strong></p>
-    </aside>
+    <div class="block split">
+      <section aria-labelledby="daily-title">
+        <p class="eyebrow">( 03 · Day by day )</p>
+        <h2 id="daily-title">This week</h2>
+        <div class="chart" id="daily-chart"></div>
+      </section>
+      <section aria-labelledby="flags-title">
+        <p class="eyebrow">( 04 · Watch list )</p>
+        <h2 id="flags-title">Flags</h2>
+        <ul class="flags" id="flags"></ul>
+      </section>
+    </div>
   </main>
 
+  <div class="tip" id="tip" hidden></div>
+
   <footer>
-    <p>Personal training plan · not affiliated with the race organisers · targets are guidance, not contracts</p>
+    <p id="footer-meta">Personal training dashboard · not affiliated with the race organisers</p>
   </footer>
 
   <script src="nav.js"></script>
   <script src="data.js"></script>
-  <script src="plan.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>

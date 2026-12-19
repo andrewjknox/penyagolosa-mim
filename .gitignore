@@ -1,0 +1,5 @@
+# Raw Strava pulls carry full activity titles and descriptions (friends'
+# names and so on). They stay local; only data/summary/ is published.
+data/raw/*.json
+*.local.json
+.env

@@ -5,8 +5,9 @@
 (function () {
   "use strict";
   var PAGES = [
+    ["index.html", "Dashboard"],
     ["Training", [
-      ["index.html", "The Plan"],
+      ["plan.html", "The Plan"],
       ["strength.html", "Strength"],
       ["venues.html", "Locations"]
     ]],
@@ -22,7 +23,7 @@
     return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : "") + ">" + p[1] + "</a>";
   };
   var html = [
-    '<a class="brand" href="index.html" aria-label="MiM 2027 training plan, home"><span>MiM</span><span class="brand-yr">27</span></a>',
+    '<a class="brand" href="index.html" aria-label="MiM 2027 dashboard, home"><span>MiM</span><span class="brand-yr">27</span></a>',
     '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>',
     '<nav id="menu" class="menu" aria-label="Site">'
   ];
