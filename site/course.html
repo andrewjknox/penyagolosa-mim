@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiM 2027 · Course</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400&family=Antonio:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header"></header>
+
+  <div class="hero hero--page">
+    <p class="eyebrow">( The course · GR-33, Castelló → Sant Joan )</p>
+    <h1>Sea level to<br><span class="outline">the sanctuary</span></h1>
+    <p class="lede">The MiM, control by control. The profile comes from the organisers' GPS track, and the controls and cut-offs from the 2027 rules.</p>
+  </div>
+
+  <main id="content">
+    <dl class="stats" aria-label="Course facts">
+      <div><dt>Distance</dt><dd>60 km</dd></div>
+      <div><dt>Climb</dt><dd>+3,356 m</dd></div>
+      <div><dt>High point</dt><dd>1,507 m</dd></div>
+      <div><dt>Controls</dt><dd>7</dd></div>
+      <div><dt>Time limit</dt><dd>15 h</dd></div>
+    </dl>
+
+    <section class="block" aria-labelledby="profile-title">
+      <p class="eyebrow">( 01 · Profile )</p>
+      <h2 id="profile-title">Elevation profile</h2>
+      <ul class="key" aria-label="Marker key">
+        <li><span class="mk mk--crew" aria-hidden="true"></span>Water + food + crew</li>
+        <li><span class="mk mk--aid" aria-hidden="true"></span>Water + food</li>
+        <li><span class="mk mk--water" aria-hidden="true"></span>Water only</li>
+        <li><span class="mk mk--you" aria-hidden="true"></span>You, on the race clock</li>
+      </ul>
+      <div class="chart" id="chart"></div>
+      <p class="note">Point-to-point up the GR-33, in two halves. The first 31 km to Les Useres roll between 65 m and about 600 m: +1,540 m and almost as much down. After that it's a long climb: Torrosselles, Xodos, then the high point of about 1,507 m just before Banyadera, and 3 km down to the sanctuary. Hover over or tap the profile for spot heights and gradient. Trace: the organisers' published GPX, resampled every 100 m (+3,340 / −2,125 m, against the official +3,356 / −2,141 m).</p>
+    </section>
+
+    <section class="block" aria-labelledby="planner-title">
+      <p class="eyebrow">( 02 · Pace planner )</p>
+      <h2 id="planner-title">Pace planner</h2>
+      <p class="intro">Pick a target finish time. The planner spreads that time over the course by effort, not raw distance, and assumes you slow steadily as the day goes on: the last effort-km takes 1.5× as long as the first. That fade fits the organisers' cut-offs well: on this model a 15-hour finisher lands 15–30 minutes inside each one, and right on the limit at Banyadera. <strong>Buffer</strong> is the time you'd have in hand at each control. <strong>From GTCB</strong> sets the target from your Costa Blanca 102K result instead.</p>
+
+      <div class="planner">
+        <div class="control-row">
+          <label for="target">Target finish</label>
+          <input type="range" id="target" min="420" max="900" step="15" value="780">
+          <output id="target-out" for="target">13h00</output>
+          <button type="button" class="pill" id="from-gtcb" aria-pressed="false">From GTCB</button>
+        </div>
+        <p class="pred-note" id="pred-note" hidden></p>
+        <div class="control-row">
+          <label for="clock">Race clock: you are here</label>
+          <input type="range" id="clock" min="0" max="780" step="5" value="0">
+          <output id="clock-out" for="clock">06:00</output>
+        </div>
+        <p class="here" id="here" aria-live="polite"></p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="controls planner-table">
+          <thead>
+            <tr><th scope="col">Control</th><th scope="col" class="num">km</th><th scope="col" class="num">Arrive</th><th scope="col" class="num">Clock</th><th scope="col" class="num">Cut-off</th><th scope="col" class="num">Buffer</th></tr>
+          </thead>
+          <tbody id="planner-body"></tbody>
+        </table>
+      </div>
+      <p class="note">Buffer: <span class="buf buf--ok">comfortable</span> 60' or more, <span class="buf buf--tight">tight</span> 20–60', <span class="buf buf--crit">critical</span> under 20'. Effort is distance plus 1 km for every 100 m climbed: 94 effort-km on the official figures (TraceDeTrail rates the 2026 course at 92). The fade is set in <code>data/plan.json</code>. The official cut-offs are always what counts.</p>
+    </section>
+
+    <section class="block" aria-labelledby="ruto-title">
+      <p class="eyebrow">( 03 · Rutómetro )</p>
+      <h2 id="ruto-title">Aid &amp; cut-offs</h2>
+      <p class="intro">Every control with its leg (distance, climb and descent since the one before), what's on the table, and when it closes. You have to <em>leave</em> before the cut-off. There are no cups at the aid stations, so carry your own.</p>
+      <div class="table-scroll">
+        <table class="ruto">
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Control</th>
+              <th scope="col" rowspan="2" class="num">km</th>
+              <th scope="colgroup" colspan="3" class="grp">Leg</th>
+              <th scope="colgroup" colspan="2" class="grp">Total</th>
+              <th scope="col" rowspan="2">Aid</th>
+              <th scope="col" rowspan="2" class="num">Cut-off</th>
+              <th scope="col" rowspan="2" class="num">Clock</th>
+              <th scope="col" rowspan="2">Notes</th>
+            </tr>
+            <tr><th scope="col" class="num">km</th><th scope="col" class="num">D+</th><th scope="col" class="num">D−</th><th scope="col" class="num">D+</th><th scope="col" class="num">D−</th></tr>
+          </thead>
+          <tbody id="ruto-body"></tbody>
+        </table>
+      </div>
+      <p class="note"><span class="svc">Water</span> drinks · <span class="svc">Food</span> solid food · <span class="svc svc--crew">Crew</span> supporters may help, inside the marked zone only · <span class="svc svc--out">Out</span> official drop-out point with transport to the finish. Source: 2027 Reglamento, article 15, and the organisers' profile. Saturday 24 April, 06:00 start, and the finish closes at 21:00.</p>
+    </section>
+
+    <section class="block" aria-labelledby="keys-title">
+      <p class="eyebrow">( 04 · Where it's won or lost )</p>
+      <h2 id="keys-title">Course notes</h2>
+      <ol class="rows">
+        <li><span class="idx">km 0–8</span><div><p><strong>Out of Castelló in the dark.</strong> The first hour is by head torch (sunrise is about 07:05), on road and track to Borriol, with 1,500 runners around you. Go easy, but not too easy: relative to effort the early cut-offs are the tight ones (Bassa at 5h00, Les Useres at 7h00), and the late ones get more generous.</p></div></li>
+        <li><span class="idx">km 8–31</span><div><p><strong>Rolling middle.</strong> The longest leg, 14.4 km to Bassa (no crew), climbs to about 600 m and drops back. Then 8.6 km to Les Useres. 1,200 m of descent by halfway is what wakes the quads, so keep the downhills relaxed.</p></div></li>
+        <li><span class="idx">km 31–57</span><div><p><strong>The race starts at Les Useres.</strong> Net uphill all the way to Banyadera: +1,800 m in 25 km. The single biggest leg for climbing is Torrosselles → Xodos (+661 m in 9 km), then Xodos → Banyadera (+583 m in 6.7 km). This is what the back-to-backs and the Easter recon rehearse.</p></div></li>
+        <li><span class="idx">km 57–60</span><div><p><strong>Downhill to the sanctuary.</strong> 3 km and about 250 m down to Sant Joan. Banyadera has water only, so carry what you need from Xodos.</p></div></li>
+        <li><span class="idx">Finish</span><div><p><strong>Sant Joan is remote.</strong> No phone signal (there's satellite wifi in a marquee) and no food for supporters. Cars stop 8 km out, with a free shuttle. Runners' buses back to Castelló run about hourly from 15:00.</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <div class="tip" id="tip" hidden></div>
+
+  <footer>
+    <p>Personal training plan · not affiliated with the race organisers · the official cut-offs and rules are what count</p>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script src="data.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>

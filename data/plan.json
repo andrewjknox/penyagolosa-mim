@@ -1,0 +1,46 @@
+{
+  "race": { "name": "FUGA Penyagolosa Trails MiM 2027", "date": "2027-04-24", "start_local": "06:00", "distance_km": 60, "vert_m": 3300, "descent_m": 2000, "cutoff_h": 15, "start": "Pistas de atletismo, UJI, Castelló", "finish": "Sant Joan de Penyagolosa (1,280 m)", "high_point_m": 1507, "reference": { "source": "tracedetrail.fr/en/trace/313628 (organisers, 2026 route)", "distance_km": 60.09, "up_m": 3230, "down_m": 2023, "effort_km": 92, "longest_ascent_m": 550, "longest_descent_m": 280, "max_m": 1507, "min_m": 65 },
+    "gtcb_result": {
+      "distance_km": 101.4,
+      "up_m": 5978,
+      "elapsed_s": 83931,
+      "note": "GTCB 102K, 2026-11-13, rolled ankle before 10 km"
+    },
+    "pace_model": {
+      "fade": 0.5,
+      "note": "Time per effort-km rises linearly from start to finish; fade 0.5 = the last effort-km takes 1.5x the first. Effort-km = km + D+/100. With fade 0.5 a 15h finish lands just inside every 2027 cut-off."
+    }
+  },
+  "timezone": "Europe/London",
+  "week1_start": "2026-12-21",
+  "controls": [
+    { "name": "Castelló", "km": 0, "up": 0, "down": 0, "cutoff": null, "clock": "06:00", "assist": false, "retire": false, "liquid": false, "food": false },
+    { "name": "Borriol", "km": 8.4, "up": 362, "down": 228, "cutoff": "1h50", "clock": "07:50", "assist": true, "retire": false, "liquid": true, "food": true, "leg_km": 8.4 },
+    { "name": "Bassa", "km": 22.9, "up": 1081, "down": 731, "cutoff": "5h00", "clock": "11:00", "assist": false, "retire": false, "liquid": true, "food": true, "note": "Restricted access: no crew", "leg_km": 14.4 },
+    { "name": "Les Useres", "km": 31.5, "up": 1540, "down": 1206, "cutoff": "7h00", "clock": "13:00", "assist": true, "retire": true, "liquid": true, "food": true, "note": "Drop-out point with transport", "leg_km": 8.6 },
+    { "name": "Torrosselles", "km": 41.1, "up": 2092, "down": 1593, "cutoff": "9h30", "clock": "15:30", "assist": true, "retire": true, "liquid": true, "food": true, "note": "Drop-out point (shuttle via Atzeneta)", "leg_km": 9.5 },
+    { "name": "Xodos", "km": 50.1, "up": 2753, "down": 1769, "cutoff": "12h30", "clock": "18:30", "assist": true, "retire": false, "liquid": true, "food": true, "leg_km": 9 },
+    { "name": "Banyadera", "km": 56.8, "up": 3336, "down": 1894, "cutoff": "14h20", "clock": "20:20", "assist": false, "retire": false, "liquid": true, "food": false, "note": "Restricted access: no crew, water only", "leg_km": 6.7 },
+    { "name": "Sant Joan", "km": 60, "up": 3356, "down": 2141, "cutoff": "15h00", "clock": "21:00", "assist": false, "retire": false, "liquid": true, "food": true, "note": "Finish. Supporters arrive by shuttle bus", "leg_km": 3.1 }
+  ],
+  "weeks": [
+    { "week": 1, "iso_week": "2026-W52", "start": "2026-12-21", "phase": "Base", "vert_target_m": 900, "tof_target_h": 5, "strength": "A", "venue": "Werneth / Lyme", "focus": "Reset week: easy hills, test the ankle on rough ground; Christmas-flexible" },
+    { "week": 2, "iso_week": "2026-W53", "start": "2026-12-28", "phase": "Base", "vert_target_m": 1200, "tof_target_h": 6, "strength": "A+B", "venue": "Tegg's Nose / Lyme", "focus": "Back on the hills; a long New Year hike-run" },
+    { "week": 3, "iso_week": "2027-W01", "start": "2027-01-04", "phase": "Base", "vert_target_m": 1500, "tof_target_h": 7, "strength": "A+B", "venue": "Bowden Bridge", "focus": "Runnable climbing: hike the steep bits, run the gentle ones" },
+    { "week": 4, "iso_week": "2027-W02", "start": "2027-01-11", "phase": "Base", "vert_target_m": 800, "tof_target_h": 4, "strength": "A", "venue": "Lyme / Werneth", "notes": "recovery", "focus": "Deload: absorb the work" },
+    { "week": 5, "iso_week": "2027-W03", "start": "2027-01-18", "phase": "Base", "vert_target_m": 1700, "tof_target_h": 7, "strength": "A+B", "venue": "Edale", "focus": "Steady 3–4h long day; add hop-and-stick to the ankle work if pain-free" },
+    { "week": 6, "iso_week": "2027-W04", "start": "2027-01-25", "phase": "Base", "vert_target_m": 2000, "tof_target_h": 8, "strength": "A+B", "venue": "Edale + Mam Tor", "focus": "Longest day yet, about 4h / 25 km" },
+    { "week": 7, "iso_week": "2027-W05", "start": "2027-02-01", "phase": "Build", "vert_target_m": 2200, "tof_target_h": 8, "strength": "A+B", "venue": "Edale", "focus": "Uphill reps start: 6–8 × 4' at race effort" },
+    { "week": 8, "iso_week": "2027-W06", "start": "2027-02-08", "phase": "Build", "vert_target_m": 1100, "tof_target_h": 5, "strength": "A", "venue": "Werneth / Tegg's", "notes": "recovery", "focus": "Deload" },
+    { "week": 9, "iso_week": "2027-W07", "start": "2027-02-15", "phase": "Build", "vert_target_m": 2400, "tof_target_h": 9, "strength": "A+B", "venue": "Edale / Kinder", "focus": "5h / 30 km long day; eat every 30 minutes" },
+    { "week": 10, "iso_week": "2027-W08", "start": "2027-02-22", "phase": "Build", "vert_target_m": 2700, "tof_target_h": 9, "strength": "A+B", "venue": "Edale B2B", "focus": "First back-to-back weekend (long Sat + 2h Sun)" },
+    { "week": 11, "iso_week": "2027-W09", "start": "2027-03-01", "phase": "Build", "vert_target_m": 3000, "tof_target_h": 10, "strength": "A+B", "venue": "Edale / Bowden B2B", "focus": "Ramp the vert; long climbs on tired legs" },
+    { "week": 12, "iso_week": "2027-W10", "start": "2027-03-08", "phase": "Build", "vert_target_m": 1500, "tof_target_h": 5, "strength": "A", "venue": "Lyme Park", "notes": "recovery", "focus": "Deload" },
+    { "week": 13, "iso_week": "2027-W11", "start": "2027-03-15", "phase": "Peak", "vert_target_m": 3000, "tof_target_h": 10, "strength": "A+C", "venue": "Edale / Kinder", "focus": "35 km / 1,700 m long run, fuelled the way you'll race" },
+    { "week": 14, "iso_week": "2027-W12", "start": "2027-03-22", "phase": "Peak", "vert_target_m": 3600, "tof_target_h": 12, "strength": "A", "venue": "GR-33, Castellón", "focus": "Easter course recon: Castelló → Les Useres (Fri), Les Useres → Sant Joan (Sun)" },
+    { "week": 15, "iso_week": "2027-W13", "start": "2027-03-29", "phase": "Peak", "vert_target_m": 2600, "tof_target_h": 9, "strength": "A+C", "venue": "Edale", "focus": "Dress rehearsal: 06:00 head-torch start, full kit, 30 km" },
+    { "week": 16, "iso_week": "2027-W14", "start": "2027-04-05", "phase": "Taper", "vert_target_m": 1600, "tof_target_h": 6, "strength": "A+C", "venue": "Mam Tor / local", "focus": "Cut volume by about 40%; keep some uphill strides" },
+    { "week": 17, "iso_week": "2027-W15", "start": "2027-04-12", "phase": "Taper", "vert_target_m": 900, "tof_target_h": 4, "strength": "A", "venue": "Tegg's / Lyme", "focus": "Short and snappy; sleep, carbs, final kit check" },
+    { "week": 18, "iso_week": "2027-W16", "start": "2027-04-19", "phase": "Race", "vert_target_m": 300, "strength": "—", "venue": "Castelló → Sant Joan", "notes": "pre-race only; MiM Sat 2027-04-24 06:00", "focus": "RACE: Sat 24 Apr, 06:00. Bib and finish bag at the ExpoTrail on Fri 23 Apr, 11:00–21:00 (bring your passport)" }
+  ]
+}
