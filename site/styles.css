@@ -385,6 +385,16 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 
 /* ---- Dashboard -------------------------------------------------------- */
 .hero--dash h1 { font-size: clamp(48px, 9vw, 132px); }
+/* Dashboard: compact header strip so this week's progress sits above the fold */
+.page-dash .hero--dash { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(20px, 2.5vw, 32px); }
+.page-dash .hero--dash h1 { font-size: clamp(34px, 4.6vw, 68px); }
+.page-dash .countdown-row { margin-top: 0; gap: 10px 32px; }
+.page-dash .countdown-row dd { font-size: clamp(26px, 2.8vw, 40px); }
+.page-dash main > .block:first-child { padding-top: clamp(24px, 3vw, 40px); }
+.page-dash .block-head { margin-bottom: 20px; }
+.page-dash main > .block:first-child h2 { font-size: clamp(28px, 3.4vw, 48px); }
+.page-dash .big { font-size: clamp(64px, 9vw, 136px); }
+.page-dash .callout { margin-top: 24px; }
 .countdown-row { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 28px; }
 .countdown-row div { display: flex; flex-direction: column-reverse; }
 .countdown-row dd { font-family: var(--font-display); font-weight: 600; font-size: clamp(32px, 4vw, 52px); line-height: 1; color: var(--red); }
