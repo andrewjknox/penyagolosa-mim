@@ -9,17 +9,16 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400&family=Antonio:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-compact">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header"></header>
 
   <div class="hero hero--page">
+    <div class="hero-main">
     <p class="eyebrow">( The course · GR-33, Castelló → Sant Joan )</p>
-    <h1>Sea level to<br><span class="outline">the sanctuary</span></h1>
+    <h1>Sea level to <br><span class="outline">the sanctuary</span></h1>
     <p class="lede">The MiM, control by control. The profile comes from the organisers' GPS track, and the controls and cut-offs from the 2027 rules.</p>
-  </div>
-
-  <main id="content">
+    </div>
     <dl class="stats" aria-label="Course facts">
       <div><dt>Distance</dt><dd>60 km</dd></div>
       <div><dt>Climb</dt><dd>+3,356 m</dd></div>
@@ -27,16 +26,23 @@
       <div><dt>Controls</dt><dd>7</dd></div>
       <div><dt>Time limit</dt><dd>15 h</dd></div>
     </dl>
+  </div>
+
+  <main id="content">
 
     <section class="block" aria-labelledby="profile-title">
-      <p class="eyebrow">( 01 · Profile )</p>
-      <h2 id="profile-title">Elevation profile</h2>
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">( 01 · Profile )</p>
+          <h2 id="profile-title">Elevation profile</h2>
+        </div>
       <ul class="key" aria-label="Marker key">
         <li><span class="mk mk--crew" aria-hidden="true"></span>Water + food + crew</li>
         <li><span class="mk mk--aid" aria-hidden="true"></span>Water + food</li>
         <li><span class="mk mk--water" aria-hidden="true"></span>Water only</li>
         <li><span class="mk mk--you" aria-hidden="true"></span>You, on the race clock</li>
       </ul>
+      </div>
       <div class="chart" id="chart"></div>
       <p class="note">Point-to-point up the GR-33, in two halves. The first 31 km to Les Useres roll between 65 m and about 600 m: +1,540 m and almost as much down. After that it's a long climb: Torrosselles, Xodos, then the high point of about 1,507 m just before Banyadera, and 3 km down to the sanctuary. Hover over or tap the profile for spot heights and gradient. Trace: the organisers' published GPX, resampled every 100 m (+3,340 / −2,125 m, against the official +3,356 / −2,141 m).</p>
     </section>

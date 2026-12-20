@@ -395,6 +395,41 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .page-dash main > .block:first-child h2 { font-size: clamp(28px, 3.4vw, 48px); }
 .page-dash .big { font-size: clamp(64px, 9vw, 136px); }
 .page-dash .callout { margin-top: 24px; }
+@media (min-width: 1024px) { .page-dash .hero--dash h1 { font-size: clamp(56px, 6vw, 96px); } }
+/* Compact pages (course): the facts sit in the header so the main chart reaches the first screen.
+   Desktop: big two-line title on the left, numbers on the right. Smaller screens: one-line title, numbers as a strip. */
+.page-compact .hero { padding-top: clamp(24px, 3vw, 40px); padding-bottom: 0; }
+.page-compact .hero h1 { font-size: clamp(34px, 4.6vw, 68px); }
+.page-compact .hero h1 br { display: none; }
+.page-compact .hero .outline { -webkit-text-stroke-width: 1.5px; }
+.page-compact .hero .lede { margin-top: 16px; font-size: 15px; max-width: 60em; }
+.page-compact .hero:not(:has(> .stats)) { padding-bottom: clamp(24px, 3vw, 40px); }
+.page-compact .hero .stats { margin: clamp(16px, 2vw, 24px) calc(-1 * var(--gutter)) 0; padding: 18px var(--gutter); border-top: 1px solid var(--line); border-bottom: 0; }
+.page-compact .stats dt { font-size: 12px; margin-bottom: 4px; }
+.page-compact .stats dd { font-size: clamp(22px, 2.4vw, 34px); }
+.page-compact main > .block:first-child { padding-top: clamp(24px, 3vw, 40px); }
+.page-compact main > .block:first-child .block-head h2 { font-size: clamp(28px, 3.4vw, 48px); }
+.page-compact main > .block:first-child .block-head { margin-bottom: 8px; }
+.page-compact main > .block:first-child .block-head .key { margin: 0; }
+@media (min-width: 1024px) {
+  .page-compact .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 56px; padding-bottom: clamp(28px, 3vw, 44px); }
+  .page-compact .hero h1 { font-size: clamp(64px, 7vw, 112px); }
+  .page-compact .hero h1 br { display: inline; }
+  .page-compact .hero .outline { -webkit-text-stroke-width: 2px; }
+  .page-compact .hero-main { flex: 1 1 0; min-width: 0; }
+  .page-compact .hero .lede { max-width: 40em; }
+  .page-compact .hero .stats { display: flex; flex-wrap: nowrap; justify-content: flex-end; gap: 14px clamp(20px, 2.2vw, 36px); margin: 0; padding: 0; border: 0; text-align: left; flex: 0 0 auto; }
+  .page-compact .hero .stats div { display: flex; flex-direction: column; }
+  .page-compact .hero .stats dd { font-size: clamp(26px, 2.6vw, 40px); white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .page-compact .stats { grid-template-columns: repeat(3, 1fr); gap: 12px 8px; }
+  .page-compact .hero .stats { padding: 14px var(--gutter); }
+  .page-compact .stats div:last-child { grid-column: span 2; }
+  .page-compact .stats dd { white-space: nowrap; }
+  .page-compact .stats dd { font-size: 22px; }
+  .page-compact .hero .lede { font-size: 14px; }
+}
 .countdown-row { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 28px; }
 .countdown-row div { display: flex; flex-direction: column-reverse; }
 .countdown-row dd { font-family: var(--font-display); font-weight: 600; font-size: clamp(32px, 4vw, 52px); line-height: 1; color: var(--red); }

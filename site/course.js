@@ -123,7 +123,9 @@
   function render() {
     var W = host.clientWidth || 900;
     var narrow = W < 640;
-    var H = Math.max(280, Math.min(440, Math.round(W * 0.36)));
+    // Fit the first screen where there's room: stop at the bottom of the window, never below 280 px.
+    var room = Math.round(window.innerHeight - (host.getBoundingClientRect().top + window.scrollY) - 12);
+    var H = Math.max(280, Math.min(440, Math.round(W * 0.36), room));
     var m = { l: narrow ? 40 : 54, r: narrow ? 10 : 16, t: narrow ? 66 : 64, b: narrow ? 40 : 58 };
     var pw = W - m.l - m.r, ph = H - m.t - m.b;
     var yMax = 1600;
