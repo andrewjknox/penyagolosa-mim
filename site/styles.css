@@ -90,7 +90,7 @@ a { color: inherit; }
   text-align: center;
   border-bottom: 1px solid var(--line);
 }
-.stats dt { color: var(--red); font-size: 14px; margin-bottom: 6px; }
+.stats dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
 .stats dd {
   color: var(--red);
   font-family: var(--font-display);
@@ -185,6 +185,8 @@ thead th {
 .tag { display: block; margin-top: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .tag--now { color: var(--red); }
 .tag--spain { color: var(--sand); }
+.key-session { display: block; margin-top: 6px; font-size: 13px; color: var(--olive); text-decoration: none; }
+.key-session:hover, .key-session:focus-visible { color: var(--mint); text-decoration: underline; }
 
 /* ---- Numbered rows (after the site's 01 / 02 / 03 lists) --------------- */
 .rows { border-top: 1px solid var(--text); max-width: 1100px; }
@@ -405,7 +407,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .page-compact .hero .lede { margin-top: 16px; font-size: 15px; max-width: 60em; }
 .page-compact .hero:not(:has(> .stats)) { padding-bottom: clamp(24px, 3vw, 40px); }
 .page-compact .hero .stats { margin: clamp(16px, 2vw, 24px) calc(-1 * var(--gutter)) 0; padding: 18px var(--gutter); border-top: 1px solid var(--line); border-bottom: 0; }
-.page-compact .stats dt { font-size: 12px; margin-bottom: 4px; }
+.page-compact .stats dt { margin-bottom: 4px; }
 .page-compact .stats dd { font-size: clamp(22px, 2.4vw, 34px); }
 .page-compact main > .block:first-child { padding-top: clamp(24px, 3vw, 40px); }
 .page-compact main > .block:first-child .block-head h2 { font-size: clamp(28px, 3.4vw, 48px); }

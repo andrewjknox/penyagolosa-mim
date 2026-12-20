@@ -54,6 +54,6 @@ A high vert % can mean machine ascent with no descent, which is low eccentric lo
 
 ## Pages
 
-`index.html` dashboard (`dashboard.js`) · `plan.html` (`plan.js`) · `strength.html` · `venues.html` · `course.html` (`course.js`: profile, pace planner, rutómetro) · `rules.html`. The shared menu is in `nav.js`.
+`index.html` dashboard (`dashboard.js`) · `plan.html` (`plan.js`) · `workouts.html` · `strength.html` · `venues.html` · `course.html` (`course.js`: profile, pace planner, rutómetro) · `rules.html`. The shared menu is in `nav.js`.
 
 Strength stays minimal (A ankle & feet, B legs, C maintain). The owner's physio rehab takes priority; don't grow it back into a GTCB-style book.

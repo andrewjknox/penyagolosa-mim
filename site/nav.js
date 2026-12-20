@@ -8,6 +8,7 @@
     ["index.html", "Dashboard"],
     ["Training", [
       ["plan.html", "The Plan"],
+      ["workouts.html", "Workouts"],
       ["strength.html", "Strength"],
       ["venues.html", "Locations"]
     ]],

@@ -93,7 +93,8 @@
     v.appendChild(document.createTextNode(fmt(w.vert_target_m) + " m"));
     tr.appendChild(v);
     tr.appendChild(el("td", "num", typeof w.tof_target_h === "number" ? w.tof_target_h + "h" : "—"));
-    tr.appendChild(el("td", "focus", w.focus));
+    var fc = tr.appendChild(el("td", "focus", w.focus));
+    if (w.key) { var ka = fc.appendChild(el("a", "key-session", "Key · " + w.key)); ka.href = "workouts.html"; }
     tr.appendChild(el("td", "str", w.strength));
     tr.appendChild(el("td", "venue", w.venue));
     pb.appendChild(tr);

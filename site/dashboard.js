@@ -81,6 +81,7 @@
       prorated = target;
       $("big-vs").textContent = "a week on average over the last " + (B ? B.weeks.length : 0) + " weeks · W1 asks for " + show(target, metric);
       $("week-focus").textContent = "W1 · " + weeks[0].focus;
+      if (weeks[0].key) { var k1 = $("week-focus").appendChild(document.createElement("a")); k1.className = "key-session"; k1.href = "workouts.html"; k1.textContent = "Key · " + weeks[0].key; }
       if (B) {
         stat("Time on feet", hm(B.avg.time_s) + " /wk");
         stat("Distance", (B.avg.distance_m / 1000).toFixed(1) + " km /wk");
@@ -97,6 +98,7 @@
       prorated = target == null ? null : Math.round(target * de / 7);
       $("big-vs").textContent = target == null ? "no target this week" : "/ " + show(prorated, metric) + " by day " + de + " · " + show(target, metric) + " for the week";
       $("week-focus").textContent = wk.focus + (wk.strength && wk.strength !== "—" ? " · Strength " + wk.strength : "");
+      if (wk.key) { var ka = $("week-focus").appendChild(document.createElement("a")); ka.className = "key-session"; ka.href = "workouts.html"; ka.textContent = "Key · " + wk.key; }
       stat("Time on feet", sum ? hm(sum.time_on_feet.actual_s) : "—");
       stat("Distance", sum ? (sum.distance.actual_m / 1000).toFixed(1) + " km" : "—");
       stat("Sessions", sum ? sum.sessions.on_foot_count + " on foot" : "—");
