@@ -75,6 +75,7 @@
   var pb = document.getElementById("plan-body");
   if (pb) {
   var short = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  var maxVert = Math.max.apply(null, plan.weeks.map(function (w) { return w.vert_target_m; }));
   plan.weeks.forEach(function (w) {
     var tr = el("tr", "phase--" + w.phase.toLowerCase());
     if (w.notes === "recovery") tr.classList.add("deload");
@@ -87,7 +88,7 @@
     if (w.week === current) ph.appendChild(el("span", "tag tag--now", "this week"));
     tr.appendChild(ph);
     var v = el("td", "num vert");
-    v.appendChild(el("span", "bar")).style.setProperty("--w", (w.vert_target_m / 3600 * 100).toFixed(0));
+    v.appendChild(el("span", "bar")).style.setProperty("--w", (w.vert_target_m / maxVert * 100).toFixed(0));
     v.appendChild(document.createTextNode(fmt(w.vert_target_m) + " m"));
     tr.appendChild(v);
     tr.appendChild(el("td", "num", typeof w.tof_target_h === "number" ? w.tof_target_h + "h" : "—"));
