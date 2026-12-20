@@ -41,7 +41,7 @@
   $("dash-title").textContent = pre ? "Week 1 starts " + dayName.format(new Date(t0)) + " " + short.format(new Date(t0)) :
     post ? "Sant Joan reached" : "Week " + cur + " of " + weeks.length;
   var cd = $("countdown");
-  [[days > 0 ? days : 0, "days to go"], [pre ? weeks.length : Math.max(0, weeks.length - cur + 1), pre ? "weeks" : "weeks to go, incl. this one"], ["24.04", "06:00, Castelló"]].forEach(function (p) {
+  [[days > 0 ? days : 0, "days to go"], [pre ? weeks.length : Math.max(0, weeks.length - cur + 1), pre ? "weeks" : "weeks to go, incl. this one"], ["24.04", "06:00, Castelló"], [fmt(plan.race.distance_km), "km to Sant Joan"], [fmt(plan.race.vert_m), "m of climbing"]].forEach(function (p) {
     var d = document.createElement("div");
     var dt = document.createElement("dt"); dt.textContent = p[1];
     var dd = document.createElement("dd"); dd.textContent = p[0];

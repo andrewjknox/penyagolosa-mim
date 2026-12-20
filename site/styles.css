@@ -184,6 +184,7 @@ thead th {
 .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
 .tag { display: block; margin-top: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .tag--now { color: var(--red); }
+.tag--spain { color: var(--sand); }
 
 /* ---- Numbered rows (after the site's 01 / 02 / 03 lists) --------------- */
 .rows { border-top: 1px solid var(--text); max-width: 1100px; }

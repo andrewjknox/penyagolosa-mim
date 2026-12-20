@@ -85,6 +85,7 @@
     var ph = el("td", "ph");
     ph.appendChild(el("span", "chip chip--" + w.phase.toLowerCase(), w.phase));
     if (w.notes === "recovery") ph.appendChild(el("span", "tag", "deload"));
+    if (w.where) { var sp = ph.appendChild(el("span", "tag tag--spain", "Spain")); sp.title = w.where; }
     if (w.week === current) ph.appendChild(el("span", "tag tag--now", "this week"));
     tr.appendChild(ph);
     var v = el("td", "num vert");
