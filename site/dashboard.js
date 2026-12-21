@@ -74,11 +74,10 @@
     $("week-eyebrow").textContent = pre ? "( 01 · Coming in )" : "( 01 · This week · w/c " + short.format(new Date(wk.start + "T00:00:00Z")) + " )";
     $("week-title").textContent = pre ? "Where you're starting" : "W" + wk.week + " · " + wk.phase + (wk.notes === "recovery" ? " · deload" : "");
 
-    var actual, target, prorated, de;
+    var actual, target, de, done;
     if (pre) {
       actual = B ? (isVert ? B.avg.vert_m : B.avg.time_s) : 0;
       target = targetOf(weeks[0], metric);
-      prorated = target;
       $("big-vs").textContent = "a week on average over the last " + (B ? B.weeks.length : 0) + " weeks · W1 asks for " + show(target, metric);
       $("week-focus").textContent = "W1 · " + weeks[0].focus;
       if (weeks[0].key) { var k1 = $("week-focus").appendChild(document.createElement("a")); k1.className = "key-session"; k1.href = "workouts.html"; k1.textContent = "Key · " + weeks[0].key; }
@@ -95,8 +94,8 @@
       de = post ? 7 : Math.min(7, Math.max(1, Math.floor((tNow - Date.parse(wk.start + "T00:00:00Z")) / dayMs) + 1));
       actual = sum ? (isVert ? sum.vert.actual_m : sum.time_on_feet.actual_s) : 0;
       target = targetOf(wk, metric);
-      prorated = target == null ? null : Math.round(target * de / 7);
-      $("big-vs").textContent = target == null ? "no target this week" : "/ " + show(prorated, metric) + " by day " + de + " · " + show(target, metric) + " for the week";
+      done = post;
+      $("big-vs").textContent = target == null ? "no target this week" : "/ " + show(target, metric) + " for the week" + (actual < target ? " · " + show(target - actual, metric) + " to go" : " · target reached");
       $("week-focus").textContent = wk.focus + (wk.strength && wk.strength !== "—" ? " · Strength " + wk.strength : "");
       if (wk.key) { var ka = $("week-focus").appendChild(document.createElement("a")); ka.className = "key-session"; ka.href = "workouts.html"; ka.textContent = "Key · " + wk.key; }
       stat("Time on feet", sum ? hm(sum.time_on_feet.actual_s) : "—");
@@ -108,14 +107,13 @@
     }
     $("big-actual").textContent = isVert ? fmt(actual) : hm(actual).replace(/h(\d\d)$/, "h$1");
     $("big-unit").textContent = isVert ? "m" : "";
-    var pct = prorated ? Math.round(100 * actual / prorated) : 0;
-    var fillPct = target ? Math.min(100, 100 * actual / target) : 0;
-    var markPct = target ? Math.min(100, 100 * prorated / target) : 0;
+    var pct = target ? Math.round(100 * actual / target) : 0;
+    var fillPct = target ? Math.min(100, pct) : 0;
     var bar = $("progress");
     bar.querySelector(".progress-fill").style.width = fillPct + "%";
-    bar.querySelector(".progress-fill").className = "progress-fill " + (pre ? "buf--crit" : statusClass(pct));
-    bar.querySelector(".progress-mark").style.left = markPct + "%";
-    bar.setAttribute("aria-label", show(actual, metric) + " of " + show(target, metric) + (pre ? "" : ", " + pct + "% of where you'd be by today"));
+    bar.querySelector(".progress-fill").className = "progress-fill " + (pre ? "buf--crit" : done || pct >= 100 ? statusClass(pct) : "is-progress");
+    bar.querySelector(".progress-mark").hidden = true;
+    bar.setAttribute("aria-label", show(actual, metric) + " of " + show(target, metric) + (pre ? "" : ", " + pct + "% of the week's target"));
   }
 
   /* ---------- section 02: build chart ---------- */
@@ -159,9 +157,9 @@
       if (i === cur - 1) mk("rect", { x: X(i), y: m.t, width: bw, height: ph, class: "now-band" });
       if (t) mk("rect", { x: x, y: Y(t), width: wdt, height: Y(0) - Y(t), class: "bar-target" + (w.notes === "recovery" ? " is-deload" : "") + (future ? " is-future" : "") });
       if (a != null) {
-        var dayN = Math.min(7, Math.max(1, Math.floor((tNow - Date.parse(w.start + "T00:00:00Z")) / dayMs) + 1));
-        var pct = t ? 100 * a / (w.week === cur ? t * dayN / 7 : t) : 100;
-        mk("rect", { x: x + wdt * 0.18, y: Y(a), width: wdt * 0.64, height: Math.max(0, Y(0) - Y(a)), class: "bar-actual " + statusClass(pct) });
+        var pct = t ? 100 * a / t : 100;
+        var open = !post && w.week === cur && pct < 100;
+        mk("rect", { x: x + wdt * 0.18, y: Y(a), width: wdt * 0.64, height: Math.max(0, Y(0) - Y(a)), class: "bar-actual " + (open ? "is-progress" : statusClass(pct)) });
       }
       if (!narrow || w.week % 2 === 1) mk("text", { x: X(i) + bw / 2, y: m.t + ph + 16, class: "axis" + (i === cur - 1 ? " axis--now" : ""), "text-anchor": "middle" }, String(w.week));
       var hit = mk("rect", { x: X(i), y: m.t, width: bw, height: ph, class: "hit" });
@@ -179,7 +177,7 @@
     }
     $("legend-base").textContent = B ? "Coming in: " + show(isVert ? B.avg.vert_m : B.avg.time_s, metric) + "/wk" : "";
     var done = weeks.filter(function (w) { return S[w.iso_week]; }).length;
-    $("build-note").textContent = "Outlined bars are the plan's targets (dimmer for deload weeks); filled bars are what Strava says you did. The colour shows how close you are to the target, prorated to today for the current week. The dashed line is your average for the four weeks before W1. " +
+    $("build-note").textContent = "Outlined bars are the plan's targets (dimmer for deload weeks); filled bars are what Strava says you did. The colour shows how close a finished week came to its target; the current week stays olive until it's done. The dashed line is your average for the four weeks before W1. " +
       (done ? done + " of " + weeks.length + " weeks logged so far." : "Nothing logged yet: the first bar fills in during W1.") + " Hover over or tap a week for its focus.";
     renderTable();
   }

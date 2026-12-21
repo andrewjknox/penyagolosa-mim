@@ -451,6 +451,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .progress-fill.buf--ok { background: var(--mint); }
 .progress-fill.buf--tight { background: var(--sand); }
 .progress-fill.buf--crit { background: var(--red); }
+.progress-fill.is-progress { background: var(--olive); }
 .progress-mark { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--text); transform: translateX(-1px); }
 .week-focus { margin-top: 20px; font-size: 17px; max-width: 40em; }
 .week-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--text); }
@@ -466,6 +467,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .chart .bar-actual.buf--ok { fill: var(--mint); }
 .chart .bar-actual.buf--tight { fill: var(--sand); }
 .chart .bar-actual.buf--crit { fill: var(--red); }
+.chart .bar-actual.is-progress { fill: var(--olive); }
 .chart .now-band { fill: var(--green); }
 .chart .baseline { stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 6 5; }
 .chart .baseline-lbl { fill: var(--red); font: 12px var(--font-body); }
