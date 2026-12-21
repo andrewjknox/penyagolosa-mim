@@ -1,0 +1,74 @@
+{
+  "iso_week": "2026-W52",
+  "training_week": 1,
+  "phase": "Base",
+  "generated_at": "2026-12-21T12:03:00Z",
+  "window": {
+    "start": "2026-12-21T00:00:00",
+    "end": "2026-12-27T23:59:59",
+    "tz": "Europe/London"
+  },
+  "days_elapsed": 1,
+  "vert": {
+    "actual_m": 16,
+    "target_m": 500,
+    "prorated_target_m": 71,
+    "pct_of_target": 3,
+    "pct_of_prorated": 23
+  },
+  "time_on_feet": {
+    "actual_s": 4138
+  },
+  "distance": {
+    "actual_m": 11364
+  },
+  "sessions": {
+    "count": 1,
+    "on_foot_count": 1
+  },
+  "daily": [
+    {
+      "date": "2026-12-21",
+      "vert_m": 16,
+      "time_s": 4138,
+      "distance_m": 11364
+    },
+    {
+      "date": "2026-12-22",
+      "vert_m": 0,
+      "time_s": 0,
+      "distance_m": 0
+    },
+    {
+      "date": "2026-12-23",
+      "vert_m": 0,
+      "time_s": 0,
+      "distance_m": 0
+    },
+    {
+      "date": "2026-12-24",
+      "vert_m": 0,
+      "time_s": 0,
+      "distance_m": 0
+    },
+    {
+      "date": "2026-12-25",
+      "vert_m": 0,
+      "time_s": 0,
+      "distance_m": 0
+    },
+    {
+      "date": "2026-12-26",
+      "vert_m": 0,
+      "time_s": 0,
+      "distance_m": 0
+    },
+    {
+      "date": "2026-12-27",
+      "vert_m": 0,
+      "time_s": 0,
+      "distance_m": 0
+    }
+  ],
+  "flags": []
+}
