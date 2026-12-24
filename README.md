@@ -15,7 +15,7 @@ Live at https://andrewjknox.github.io/penyagolosa-mim/
 
 Runs on your own machine only. The site gets the trend against your baseline; nightly readings stay in `data/raw/oura/` (gitignored).
 
-1. Register an app at https://cloud.ouraring.com/oauth/applications with the redirect URI `http://localhost:8000/callback`.
+1. Register an app at https://developer.ouraring.com/applications with the redirect URI `http://localhost:8000/callback` and the `daily` scope.
 2. Create `oura.local.json` in the repo root (gitignored): `{ "client_id": "…", "client_secret": "…" }`
 3. `node scripts/oura.mjs login`, once.
 4. `node scripts/oura.mjs pull`, then `node scripts/refresh.mjs`.
