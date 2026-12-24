@@ -459,6 +459,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .week-stats div:nth-child(odd) { padding-right: 16px; }
 .week-stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .week-stats dd { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; margin-top: 4px; }
+.week-stats--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.week-stats--three div { padding-right: 16px; }
+@media (max-width: 560px) { .week-stats--three { grid-template-columns: 1fr; } }
 .callout { margin-top: 32px; padding: 18px 22px; max-width: 70em; background: var(--green); border-left: 4px solid var(--sand); font-size: 15px; }
 
 .chart .bar-target { fill: rgba(255, 255, 255, .04); stroke: var(--muted); stroke-width: 1; }
@@ -496,7 +499,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .flags .flags-empty { color: var(--muted); font-size: 14px; }
 .flag-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; border: 1px solid var(--muted); color: var(--muted); }
 .flag-tag--ankle, .flag-tag--injury { border-color: var(--red); background: var(--red); color: var(--text); }
-.flag-tag--unlogged_vert { border-color: var(--sand); color: var(--sand); }
+.flag-tag--unlogged_vert, .flag-tag--recovery { border-color: var(--sand); color: var(--sand); }
 .key .mk--target { background: rgba(255, 255, 255, .04); border: 1px solid var(--muted); border-radius: 0; }
 .key .mk--actual { background: var(--mint); border-color: var(--mint); border-radius: 0; }
 .key .mk--base { width: 18px; height: 0; border: 0; border-top: 2px dashed var(--red); border-radius: 0; }

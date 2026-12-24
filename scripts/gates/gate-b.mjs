@@ -8,6 +8,7 @@ import { join } from "node:path";
 import {
   reconcileWeek, parseLocalIso, isoWeekOf, dayOfWeek, nowLondonKey,
 } from "../reconcile.mjs";
+import { NIGHTS_PATH, RECOVERY_KEYS, STATUSES, computeRecovery, recoveryFlag } from "../recovery.mjs";
 
 const SUMMARY_DIR = "data/summary";
 const RAW_DIR = "data/raw";
@@ -222,6 +223,28 @@ function validate(file) {
       if (typeof f?.type !== "string") errs.push(`flags[${i}].type is not a string`);
       if (typeof f?.detail !== "string") errs.push(`flags[${i}].detail is not a string`);
     });
+  }
+
+  // 6b. recovery (optional): trend only. An unknown key is blocked, so a raw
+  // Oura reading can't reach the public site by accident.
+  const r = doc.recovery;
+  const recFlags = (Array.isArray(doc.flags) ? doc.flags : []).filter((f) => f?.type === "recovery");
+  if (r !== undefined) {
+    const keys = Object.keys(r ?? {});
+    const extra = keys.filter((k) => !RECOVERY_KEYS.includes(k));
+    const missing = RECOVERY_KEYS.filter((k) => !keys.includes(k));
+    if (extra.length || missing.length) errs.push(`recovery keys: unexpected [${extra}], missing [${missing}]`);
+    if (!STATUSES.includes(r?.status)) errs.push(`recovery.status ${JSON.stringify(r?.status)} is not one of ${STATUSES}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r?.as_of ?? "") || r.as_of < win.start?.slice(0, 10) || r.as_of > win.end?.slice(0, 10)) {
+      errs.push(`recovery.as_of ${JSON.stringify(r?.as_of)} is not a date in this week`);
+    } else if (existsSync(NIGHTS_PATH)) {
+      const again = computeRecovery(JSON.parse(readFileSync(NIGHTS_PATH, "utf8")).nights, r.as_of);
+      for (const k of RECOVERY_KEYS) if (again[k] !== r[k]) errs.push(`recovery.${k} does not match the local Oura data`);
+    }
+  }
+  const want = recoveryFlag(r);
+  if (recFlags.length !== (want ? 1 : 0) || (want && recFlags[0].detail !== want.detail)) {
+    errs.push(`recovery flag does not match recovery.status`);
   }
 
   return errs;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Refresh runner: everything after the Strava fetch, as one command.
 //
-//   gate A  ->  summary.mjs <week>  ->  gate B  ->  build.mjs (site/data.js)
+//   gate A  ->  summary.mjs <week>  ->  recovery.mjs <week>  ->  gate B  ->  build.mjs (site/data.js)
 //
 // Run from the repo root after data-agent has written data/raw/<week>.json:
 //   node scripts/refresh.mjs [iso-week]      (default: current week, Europe/London)
@@ -30,11 +30,13 @@ function step(name, args) {
 }
 
 step("gate A (raw)", ["scripts/gates/gate-a.mjs"]);
+step("gate A (oura)", ["scripts/gates/gate-oura.mjs"]);
 if (existsSync(`data/raw/${week}.json`)) {
   step(`summary ${week}`, ["scripts/summary.mjs", week]);
 } else {
   console.log(`refresh: no data/raw/${week}.json, rebuilding from committed summaries`);
 }
+step(`recovery ${week}`, ["scripts/recovery.mjs", week]);
 step("gate B (summary)", ["scripts/gates/gate-b.mjs"]);
 step("build site/data.js", ["scripts/build.mjs"]);
 

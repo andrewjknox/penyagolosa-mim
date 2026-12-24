@@ -19,10 +19,11 @@
 //             ascent ("4354 ft ↗️") with no "Elevation Log" activity that day.
 //   (Walks never count and are never flagged: a Walk is a Walk.)
 
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { reconcileWeek, parseLocalIso, nowLondonKey } from "./reconcile.mjs";
+import { withRecovery } from "./recovery.mjs";
 
 function round(n) {
   return Math.round(n);
@@ -151,6 +152,11 @@ if (isMain) {
     const raw = JSON.parse(readFileSync(`data/raw/${week}.json`, "utf8"));
     const plan = JSON.parse(readFileSync("data/plan.json", "utf8"));
     summary = buildSummary(raw, plan);
+    // A Strava-only refresh (no Oura data on this machine) must not drop the
+    // recovery trend already published for the week.
+    const path = `data/summary/${week}.json`;
+    const prev = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")).recovery : null;
+    if (prev) summary = withRecovery(summary, prev);
   } catch (e) {
     console.error(`summary: ${e.message}`);
     process.exit(2);

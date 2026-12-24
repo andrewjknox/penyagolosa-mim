@@ -52,6 +52,13 @@ A high vert % can mean machine ascent with no descent, which is low eccentric lo
 - `data/refs/course-profile.json`: GPX resampled every 100 m (`scripts/profile-from-gpx.mjs`).
 - `data/refs/baseline.json`: on-foot weekly totals for the 4 weeks before W1 (numbers only), drawn as the dashboard's "coming in" line.
 
+## Recovery (Oura, optional)
+
+- One way: Oura API → `data/raw/oura/nights.json` → `recovery` block in the summary → `site/data.js`. The owner runs `scripts/oura.mjs` on their own machine; the daily Strava refresh neither needs it nor drops the last published trend.
+- Nightly readings are health data. Never commit, print or quote them. `recovery` holds differences from baseline only, and Gate B rejects any other key.
+- Secrets live in `oura.local.json` and `oura-token.local.json` (gitignored). Never open or print them.
+- 7 days of ln(HRV) against the 28 days before; more than half a baseline SD out is `below` or `above`. `below` raises the `recovery` flag, which is a prompt to look: never change the plan because of it without asking.
+
 ## Pages
 
 `index.html` dashboard (`dashboard.js`) · `plan.html` (`plan.js`) · `workouts.html` · `strength.html` · `venues.html` · `course.html` (`course.js`: profile, pace planner, rutómetro) · `rules.html`. The shared menu is in `nav.js`.

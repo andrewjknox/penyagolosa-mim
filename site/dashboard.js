@@ -236,7 +236,7 @@
   /* ---------- section 04: flags ---------- */
   function renderFlags() {
     var ul = $("flags"); ul.textContent = "";
-    var LABEL = { ankle: "Ankle", injury: "Injury", calf: "Calf", unlogged_vert: "Missing vert" };
+    var LABEL = { ankle: "Ankle", injury: "Injury", calf: "Calf", unlogged_vert: "Missing vert", recovery: "Recovery" };
     var recent = weeks.filter(function (w) { return S[w.iso_week] && w.week <= cur && w.week >= cur - 1; }).reverse();
     var n = 0;
     recent.forEach(function (w) {
@@ -255,6 +255,25 @@
     }
   }
 
+  /* ---------- section 05: recovery (Oura trend, hidden until there is one) ---------- */
+  function renderRecovery() {
+    var w = weeks.filter(function (x) { return S[x.iso_week] && S[x.iso_week].recovery && x.week <= cur; }).pop();
+    if (!w) return;
+    var r = S[w.iso_week].recovery, dl = $("recovery-stats");
+    var signed = function (v, unit) { return v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v) + unit; };
+    [["HRV", signed(r.hrv_pct, "%")], ["Resting heart rate", signed(r.rhr_delta_bpm, " bpm")], ["Sleep", signed(r.sleep_delta_min, " min")]].forEach(function (p) {
+      var d = document.createElement("div");
+      var dt = document.createElement("dt"); dt.textContent = p[0];
+      var dd = document.createElement("dd"); dd.textContent = p[1];
+      d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+    });
+    $("recovery-title").textContent = { below: "Below baseline", normal: "In normal range", above: "Above baseline", insufficient: "Not enough nights yet" }[r.status];
+    $("recovery-note").textContent = "W" + w.week + ", the 7 days to " + short.format(new Date(r.as_of + "T00:00:00Z")) + " against the 28 days before them, from an Oura ring. " +
+      (r.status === "insufficient" ? "It needs 4 recent nights and 14 baseline nights; there are " + r.nights + " and " + r.baseline_nights + "." :
+        "The heading goes by HRV: a change inside the usual night-to-night spread counts as normal.");
+    $("recovery").hidden = false;
+  }
+
   /* ---------- metric toggle ---------- */
   var pills = document.querySelectorAll("[data-metric]");
   pills.forEach(function (b) {
@@ -269,7 +288,7 @@
   $("footer-meta").textContent = "Personal training dashboard · not affiliated with the race organisers · " +
     (fetched ? "Strava data refreshed " + new Date(fetched).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: plan.timezone }) : "baseline from Strava, " + (B ? B.fetched_at.slice(0, 10) : "—"));
 
-  renderWeek(); renderBuild(); renderDaily(); renderFlags();
+  renderWeek(); renderBuild(); renderDaily(); renderFlags(); renderRecovery();
   var rt;
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { renderBuild(); renderDaily(); }, 120); });
 })();

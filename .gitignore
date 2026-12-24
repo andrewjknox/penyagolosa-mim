@@ -1,5 +1,7 @@
 # Raw Strava pulls carry full activity titles and descriptions (friends'
 # names and so on). They stay local; only data/summary/ is published.
 data/raw/*.json
+# Nightly Oura readings: never published, only the trend in data/summary/.
+data/raw/oura/
 *.local.json
 .env

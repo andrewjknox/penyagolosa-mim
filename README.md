@@ -11,4 +11,15 @@ Live at https://andrewjknox.github.io/penyagolosa-mim/
 - `data/refs/`: course profile (from the official GPX) and the pre-plan baseline.
 - `scripts/`: `refresh.mjs` (Gate A → summary → Gate B → build), `build.mjs` (writes `site/data.js`), `summary.mjs`, `reconcile.mjs`, `gates/`, `profile-from-gpx.mjs`.
 
+## Oura recovery trend
+
+Runs on your own machine only. The site gets the trend against your baseline; nightly readings stay in `data/raw/oura/` (gitignored).
+
+1. Register an app at https://cloud.ouraring.com/oauth/applications with the redirect URI `http://localhost:8000/callback`.
+2. Create `oura.local.json` in the repo root (gitignored): `{ "client_id": "…", "client_secret": "…" }`
+3. `node scripts/oura.mjs login`, once.
+4. `node scripts/oura.mjs pull`, then `node scripts/refresh.mjs`.
+
+Tests: `node --test scripts/oura.test.mjs`
+
 See `CLAUDE.md` for the refresh procedure.
