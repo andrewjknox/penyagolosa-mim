@@ -114,6 +114,23 @@
     bar.querySelector(".progress-fill").className = "progress-fill " + (pre ? "buf--crit" : done || pct >= 100 ? statusClass(pct) : "is-progress");
     bar.querySelector(".progress-mark").hidden = true;
     bar.setAttribute("aria-label", show(actual, metric) + " of " + show(target, metric) + (pre ? "" : ", " + pct + "% of the week's target"));
+    renderLastWeek();
+  }
+
+  /* last finished week, so Monday's empty week doesn't hide what was just done */
+  function renderLastWeek() {
+    var el = $("last-week"); el.textContent = "";
+    var lw = pre ? null : weeks[Math.min(cur, weeks.length + 1) - 2];
+    var ls = lw && S[lw.iso_week];
+    el.hidden = !ls;
+    if (!ls) return;
+    var isVert = metric === "vert", a = isVert ? ls.vert.actual_m : ls.time_on_feet.actual_s, t = targetOf(lw, metric);
+    var p = t ? Math.round(100 * a / t) : null;
+    var span = function (cls, txt) { var e = el.appendChild(document.createElement("span")); e.className = cls; e.textContent = txt; return e; };
+    span("last-week-label", "Last week · W" + lw.week + (ls.days_elapsed < 7 ? " (partial)" : ""));
+    span("last-week-num", show(a, metric) + " / " + show(t, metric));
+    if (p != null) span("last-week-pct " + statusClass(p), p + "%");
+    span("last-week-rest", (isVert ? hm(ls.time_on_feet.actual_s) : fmt(ls.vert.actual_m) + " m") + " · " + (ls.distance.actual_m / 1000).toFixed(1) + " km · " + ls.sessions.on_foot_count + " on foot" + (ls.flags && ls.flags.length ? " · " + ls.flags.length + " flag" + (ls.flags.length > 1 ? "s" : "") : ""));
   }
 
   /* ---------- section 02: build chart ---------- */

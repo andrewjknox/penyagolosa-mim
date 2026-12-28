@@ -459,6 +459,11 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .week-stats div:nth-child(odd) { padding-right: 16px; }
 .week-stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .week-stats dd { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.1; margin-top: 4px; }
+.last-week { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.last-week-label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--olive); }
+.last-week-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; color: var(--text); }
+.last-week-pct { font-family: var(--font-mono); font-size: 13px; padding: 1px 7px; }
+.last-week-rest { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; }
 .callout { margin-top: 32px; padding: 18px 22px; max-width: 70em; background: var(--green); border-left: 4px solid var(--sand); font-size: 15px; }
 
 .chart .bar-target { fill: rgba(255, 255, 255, .04); stroke: var(--muted); stroke-width: 1; }
