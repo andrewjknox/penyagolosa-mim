@@ -20,6 +20,16 @@ Static site (no framework, no build tooling beyond plain Node scripts) for an 18
 
 Completed weeks: refetch once after Sunday so `days_elapsed` is 7 (Gate B enforces 7 for past weeks).
 
+## Weekly report (after a week completes, or when the owner asks for last week's report / debrief)
+
+1. Make sure the week's summary is final (`days_elapsed` 7): refetch and refresh if not.
+2. Spawn `report-agent` for the week. It writes `data/reports/<iso-week>.json` (prose only) and its `index.json`; Gate R runs on its stop.
+3. `node scripts/report.mjs <iso-week>`: index rewrite → Gate R → `scripts/build.mjs`. One commit, `report: 2026-W52`, then `git push`.
+
+The report shows in `site/debrief.js`: the dashboard's "Last week" strip gets a "Coach's report" button, the plan page's week number becomes a button, and `index.html#report-2026-W52` opens it directly. Every number in it renders live from the summary and plan.
+
+Report schema: `{ iso_week, training_week, generated_at, headline (≤60 chars), narrative: [1–3 paragraphs, 40–250 words] }`. Figures are referenced loosely, never quoted; no friends' names or verbatim descriptions.
+
 ## Raw schema (`data/raw/YYYY-Www.json`)
 
 ```json
@@ -54,6 +64,6 @@ A high vert % can mean machine ascent with no descent, which is low eccentric lo
 
 ## Pages
 
-`index.html` dashboard (`dashboard.js`) · `plan.html` (`plan.js`) · `workouts.html` · `strength.html` · `venues.html` · `course.html` (`course.js`: profile, pace planner, rutómetro) · `rules.html`. The shared menu is in `nav.js`.
+`index.html` dashboard (`dashboard.js`, `debrief.js`) · `plan.html` (`plan.js`, `debrief.js`) · `workouts.html` · `strength.html` · `venues.html` · `course.html` (`course.js`: profile, pace planner, rutómetro) · `rules.html`. The shared menu is in `nav.js`.
 
 Strength stays minimal (A ankle & feet, B legs, C maintain). The owner's physio rehab takes priority; don't grow it back into a GTCB-style book.

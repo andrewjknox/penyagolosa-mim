@@ -505,3 +505,53 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .key .mk--target { background: rgba(255, 255, 255, .04); border: 1px solid var(--muted); border-radius: 0; }
 .key .mk--actual { background: var(--mint); border-color: var(--mint); border-radius: 0; }
 .key .mk--base { width: 18px; height: 0; border: 0; border-top: 2px dashed var(--red); border-radius: 0; }
+
+/* ---------- weekly debrief (debrief.js: dashboard "Last week" strip, plan page week cells) ---------- */
+.last-week-report {
+  margin-left: auto; font: 13px var(--font-body); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+  padding: 7px 16px; border-radius: 999px; border: 1px solid var(--mint); background: none; color: var(--mint); cursor: pointer;
+}
+.last-week-report:hover, .last-week-report:focus-visible { background: var(--mint); color: var(--bg); }
+.last-week-pending { margin-left: auto; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.wk-report-btn { font: inherit; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: baseline; gap: 4px; }
+.wk-report-btn:hover, .wk-report-btn:focus-visible { color: var(--mint); }
+.wk-report-mark { font-family: var(--font-mono); font-size: 12px; color: var(--red); }
+.debrief-lock { overflow: hidden; }
+.debrief-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 6vh 20px; background: rgba(12, 12, 9, .78); overflow-y: auto; }
+.debrief-backdrop[hidden] { display: none; }
+.debrief { width: 100%; max-width: 760px; background: var(--bg); border: 1px solid var(--line); border-top: 4px solid var(--red); }
+.debrief-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 0; }
+.debrief-head .eyebrow { margin: 0 0 8px; }
+.debrief-title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(36px, 5vw, 56px); line-height: 1; margin: 0; }
+.debrief-close { font: 28px/1 var(--font-body); width: 44px; height: 44px; flex: none; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); cursor: pointer; }
+.debrief-close:hover, .debrief-close:focus-visible { border-color: var(--red); color: var(--red); }
+.debrief-body { padding: 20px 28px 28px; }
+.debrief-verdict { display: inline-block; margin: 0 0 20px; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; }
+.debrief-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--text); }
+.debrief-stats div { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); }
+.debrief-stats dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.debrief-stats dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.1; }
+.debrief-days { display: flex; gap: 8px; height: 120px; margin: 20px 0 8px; }
+.debrief-day { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.debrief-bar-box { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.debrief-bar { width: 100%; background: var(--olive); }
+.debrief-bar.zero { background: var(--line); }
+.debrief-day-num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); min-height: 1.4em; margin-top: 4px; }
+.debrief-day-label { font-size: 12px; color: var(--muted); }
+.debrief-h { display: inline-block; margin-right: 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--olive); }
+.debrief-campaign, .debrief-next { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.debrief-notes { margin: 24px 0 0; padding: 20px 22px; background: var(--green); border-left: 4px solid var(--mint); }
+.debrief-headline { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; font-size: 24px; line-height: 1.15; margin: 0 0 12px; color: var(--mint); }
+.debrief-notes p { margin: 0 0 12px; font-size: 16px; }
+.debrief-notes p:last-child { margin-bottom: 0; }
+.debrief-flags { margin-top: 16px; }
+.debrief-flags p { margin: 0 0 6px; font-size: 14px; }
+.debrief-footer { margin: 20px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+@media (max-width: 640px) {
+  .debrief-backdrop { padding: 0; }
+  .debrief { min-height: 100%; border-left: 0; border-right: 0; }
+  .debrief-head { padding: 18px 18px 0; }
+  .debrief-body { padding: 16px 18px 24px; }
+  .debrief-stats { grid-template-columns: 1fr 1fr; }
+  .last-week-report { margin-left: 0; }
+}

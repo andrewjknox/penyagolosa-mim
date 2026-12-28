@@ -131,6 +131,13 @@
     span("last-week-num", show(a, metric) + " / " + show(t, metric));
     if (p != null) span("last-week-pct " + statusClass(p), p + "%");
     span("last-week-rest", (isVert ? hm(ls.time_on_feet.actual_s) : fmt(ls.vert.actual_m) + " m") + " · " + (ls.distance.actual_m / 1000).toFixed(1) + " km · " + ls.sessions.on_foot_count + " on foot" + (ls.flags && ls.flags.length ? " · " + ls.flags.length + " flag" + (ls.flags.length > 1 ? "s" : "") : ""));
+    if (window.MIMDebrief && window.MIMDebrief.has(lw.iso_week)) {
+      var b = el.appendChild(document.createElement("button"));
+      b.type = "button"; b.className = "last-week-report"; b.textContent = "Coach's report ▸";
+      b.addEventListener("click", function () { window.MIMDebrief.open(lw.iso_week, b); });
+    } else {
+      span("last-week-pending", "Coach's report to come");
+    }
   }
 
   /* ---------- section 02: build chart ---------- */

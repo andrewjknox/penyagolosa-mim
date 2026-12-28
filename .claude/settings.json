@@ -1,7 +1,8 @@
 {
   "hooks": {
     "SubagentStop": [
-      { "matcher": "data-agent", "hooks": [ { "type": "command", "command": "bash .claude/hooks/gate-a-raw.sh" } ] }
+      { "matcher": "data-agent", "hooks": [ { "type": "command", "command": "bash .claude/hooks/gate-a-raw.sh" } ] },
+      { "matcher": "report-agent", "hooks": [ { "type": "command", "command": "bash .claude/hooks/gate-r-report.sh" } ] }
     ]
   }
 }
