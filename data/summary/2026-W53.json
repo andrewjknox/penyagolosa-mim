@@ -2,29 +2,29 @@
   "iso_week": "2026-W53",
   "training_week": 2,
   "phase": "Base",
-  "generated_at": "2026-12-31T20:08:00Z",
+  "generated_at": "2027-01-01T20:07:53Z",
   "window": {
     "start": "2026-12-28T00:00:00",
     "end": "2027-01-03T23:59:59",
     "tz": "Europe/London"
   },
-  "days_elapsed": 4,
+  "days_elapsed": 5,
   "vert": {
     "actual_m": 328,
     "target_m": 800,
-    "prorated_target_m": 457,
+    "prorated_target_m": 571,
     "pct_of_target": 41,
-    "pct_of_prorated": 72
+    "pct_of_prorated": 57
   },
   "time_on_feet": {
-    "actual_s": 3712
+    "actual_s": 5644
   },
   "distance": {
-    "actual_m": 10831
+    "actual_m": 15924
   },
   "sessions": {
-    "count": 5,
-    "on_foot_count": 1
+    "count": 6,
+    "on_foot_count": 2
   },
   "daily": [
     {
@@ -54,8 +54,8 @@
     {
       "date": "2027-01-01",
       "vert_m": 0,
-      "time_s": 0,
-      "distance_m": 0
+      "time_s": 1932,
+      "distance_m": 5093
     },
     {
       "date": "2027-01-02",
